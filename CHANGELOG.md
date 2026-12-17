@@ -56,6 +56,8 @@ All notable changes to this project will be documented in this file.
   (ported from abaskin/freshdesk-lib).
 - `Conversation.to_emails/cc_emails/bcc_emails/user_id` accept `null` from the API
   (ported from abaskin/freshdesk-lib).
+- `Conversation.source` is optional: the response of `conversations.create_note` has no `source`,
+  so validating it failed after Freshdesk had created the note.
 - **ScenarioAutomation model** (`freshdesk/models/automations.py`):
   - Made `created_at` and `updated_at` fields optional since the API may not return them.
 - **Integration tests** (`tests/test_api_*.py`):

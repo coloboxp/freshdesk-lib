@@ -184,6 +184,14 @@ class TestConversationModel:
         assert c.bcc_emails == []
         assert c.body is None
 
+    def test_created_note_without_source(self):
+        # The shape POST tickets/{id}/notes returns: no "source".
+        c = Conversation.model_validate({
+            "id": 100, "body": "<div>note</div>", "body_text": "note", "private": True, "incoming": False,
+            "ticket_id": 10, "user_id": 5, "attachments": [], "created_at": TS, "updated_at": TS,
+        })
+        assert c.private is True and c.source is None
+
 
 # ---------------------------------------------------------------------------
 # Simple named models (id + name + timestamps) – parametrized

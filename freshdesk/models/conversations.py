@@ -12,7 +12,8 @@ class Conversation(FreshdeskModel):
     attachments: List[Attachment] = Field(default_factory=list)
     incoming: bool = False
     private: bool = False
-    source: int
+    # POST tickets/{id}/notes returns the note without "source".
+    source: Optional[int] = None
     support_email: Optional[str] = None
     ticket_id: int
     to_emails: Optional[List[str]] = Field(default_factory=list)
